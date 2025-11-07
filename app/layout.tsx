@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Data caching",
-  description: "Testing Data caching",
+  title: "Use cache",
+  description: "Testing Data caching with use_cache",
 }
 
 export default function RootLayout({

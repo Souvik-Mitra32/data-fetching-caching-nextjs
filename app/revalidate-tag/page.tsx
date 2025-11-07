@@ -21,6 +21,7 @@ export default function page() {
       <select name="tag" id="tag">
         <option value="Todos">Todos</option>
         <option value="Users">Users</option>
+        <option value="random_number">Random Number</option>
       </select>
       <button type="submit">Revalidate</button>
     </form>

@@ -1,18 +1,29 @@
-import { getTodos, getUsers } from "@/utils/todos"
+import { cacheLife, cacheTag } from "next/cache"
+import { Suspense } from "react"
 
-export default async function Home() {
-  const todos = await getTodos()
-  const users = await getUsers()
+async function getRandomNumber() {
+  "use cache"
 
+  // cacheTag("random_number")
+  cacheLife("custom")
+
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+  return Math.random()
+}
+
+export default function Home() {
   return (
-    <>
-      <h1>Todos Count: {todos.length}</h1>
-      <h1>Users Count: {users.length}</h1>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>{todo.title}</li>
-        ))}
-      </ul>
-    </>
+    <h1>
+      Random Number -{" "}
+      <Suspense fallback="Loading...">
+        <Number />
+      </Suspense>
+    </h1>
   )
+}
+
+async function Number() {
+  const number = await getRandomNumber()
+
+  return <span>{number}</span>
 }
