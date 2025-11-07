@@ -1,2 +1,3 @@
-# Data-Fetching-Caching-Nextjs
-Testing how data fetching and caching work in Nextjs app router
+# Data Fetching
+
+Testing various way to fetch data and how caching works with different data fetching such as API calls, DB calls, etc.
