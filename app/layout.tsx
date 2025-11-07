@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Request memorization",
-  description: "Testing Request memorization",
+  title: "Data caching",
+  description: "Testing Data caching",
 }
 
 export default function RootLayout({

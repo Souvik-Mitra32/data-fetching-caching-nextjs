@@ -1,4 +1,4 @@
-import { cache } from "react"
+import { unstable_cache } from "next/cache"
 
 export type Todo = {
   userId: number
@@ -12,14 +12,22 @@ export type User = {
   name: string
 }
 
-export const getTodos = cache(async () => {
-  console.log("GET /todos")
-  const res = await fetch("https://jsonplaceholder.typicode.com/todos")
-  return res.json() as Promise<Todo[]>
-})
+export const getTodos = unstable_cache(
+  async () => {
+    console.log("GET /todos")
+    const res = await fetch("https://jsonplaceholder.typicode.com/todos")
+    return res.json() as Promise<Todo[]>
+  },
+  ["Todos"],
+  { tags: ["Todos"] }
+)
 
-export const getUsers = cache(async () => {
-  console.log("GET /users")
-  const res = await fetch("https://jsonplaceholder.typicode.com/users")
-  return res.json() as Promise<User[]>
-})
+export const getUsers = unstable_cache(
+  async () => {
+    console.log("GET /users")
+    const res = await fetch("https://jsonplaceholder.typicode.com/users")
+    return res.json() as Promise<User[]>
+  },
+  ["Users"],
+  { tags: ["Users"] }
+)
