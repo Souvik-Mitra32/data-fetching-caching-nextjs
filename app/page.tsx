@@ -1,18 +1,3 @@
-import { getTodos, getUsers } from "@/utils/todos"
-
 export default async function Home() {
-  const todos = await getTodos()
-  const users = await getUsers()
-
-  return (
-    <>
-      <h1>Todos Count: {todos.length}</h1>
-      <h1>Users Count: {users.length}</h1>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>{todo.title}</li>
-        ))}
-      </ul>
-    </>
-  )
+  return <h1>Home Route</h1>
 }
