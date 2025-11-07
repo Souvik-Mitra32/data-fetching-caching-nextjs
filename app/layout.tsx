@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Data caching",
-  description: "Testing Data caching",
+  title: "Router Cache",
+  description: "Testing Router Cache",
 }
 
 export default function RootLayout({
@@ -10,6 +10,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  console.log("rendering layout")
+
   return (
     <html lang="en">
       <body>{children}</body>

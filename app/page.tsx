@@ -1,3 +1,14 @@
+import { getTodos } from "@/utils/todos"
+import Link from "next/link"
+
 export default async function Home() {
-  return <h1>Home Route</h1>
+  const todos = await getTodos()
+  console.log("rendering home")
+
+  return (
+    <>
+      <h1>Home Page</h1>
+      <Link href="/test">Test</Link>
+    </>
+  )
 }
